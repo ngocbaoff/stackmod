@@ -29,12 +29,13 @@ jobs:
           gradle-version: '8.8'
 
       - name: Build mod
+        working-directory: ./stackmod
         run: gradle --no-daemon build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: stackmod-forge-1.20.4
-          path: build/libs/*.jar
+          path: stackmod/build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
